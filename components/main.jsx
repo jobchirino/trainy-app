@@ -1,20 +1,25 @@
-import { Text, View } from "react-native";
-import Login from "../pages/login";
-import { useEffect, useState } from "react";
-import HomeScreen from "../pages/home";
+import Login from "../pages/src/Auth/login";
+import { useEffect } from "react";
+import HomeScreen from "../pages/src/Auth/home";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAuthStore } from "../store/authStore";
 
 export default function Main(){
-    const [token, setToken] = useState(null)
-    // useEffect(async () => {
-    //     try {
-    //         await AsyncStorage.setItem('token', token)
-    //     } catch (error) {
-    //         alert(error)
-    //     }
-
-    // }, [token])
+    const { token, updateToken } = useAuthStore()
+    useEffect(() => {
+        async function getToken(){
+            const tokenAuth = await AsyncStorage.getItem('token')
+            if(tokenAuth){
+                updateToken(true)
+            }
+            console.log('token desde el main', tok)
+        }
+        getToken()
+    }, [])
     return(
-        token? <HomeScreen setToken={setToken}/> :  <Login setToken={setToken}/>
+        token? 
+            <HomeScreen/> 
+            :  
+            <Login/>
     )
 }

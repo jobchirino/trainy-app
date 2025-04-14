@@ -1,9 +1,14 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { useAuthStore } from "../../../store/authStore";
 
-export default function HomeScreen({setToken}){
-    const logOut = () => {
-        setToken(null)
+export default function HomeScreen(){
+    const { updateToken, updateLoggin } = useAuthStore()
+    const logOut = async () => {
+        await AsyncStorage.removeItem('token')
+        updateLoggin(true)
+        updateToken(false)
     }
     
     return(

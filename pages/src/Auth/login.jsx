@@ -1,76 +1,75 @@
-import { Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
 import Constants from "expo-constants"
 import Feather from '@expo/vector-icons/Feather';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import { useState } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { axiosInstance } from "../globalAxios";
+import { useAuthStore } from "../../../store/authStore";
+import logingFetching from "./authService";
 
-export default function Login({setToken}){
-    const [logging, setLogging]   = useState(true)
-    const [email, setEmail]       = useState('')
-    const [password, setPassword] = useState('')
+export default function Login(){
+    const { 
+        logging, 
+        toggleLogging,
+        loading, 
+        name, 
+        email, 
+        password, 
+        confirmPassword, 
+        updateInput
+    } = useAuthStore()
 
-    const auth = () => {
-        if(logging){
-            axiosInstance.post('/api/login', {
-                email: email,
-                password: password,
-                device_name: Constants.deviceName
-            })
-            .then((response) => {
-                console.log(response)
-                setToken(response.data.status)
-                alert('exito')
-            })
-            .catch((error) => {
-                console.log(error)
-            })
-        }
+    const { auth } = logingFetching(name, email, password, confirmPassword)
 
-        // if(!logging){
-        //     axiosInstance.post('/api/register', {
-        //         name: '',
-        //         email: email,
-        //         password: password
-        //     })
-        //     .then((response) => {
-        //         console.log(response)
-        //         setToken(response.data.status)
-        //         alert('exito')
-        //     })
-        //     .catch((error) => {
-        //         console.log(error)
-        //     })
-        // }
+    const handleAuth = () => {
+        auth()
     }
-
 
     return(
         <>
-            <View className="flex-1 bg-gray-100">
-                <View className="w-full h-16 justify-end flex-row pt-7 pr-10" 
+        {
+            loading? 
+            <View className="flex-1 justify-center items-center">
+                <ActivityIndicator size={30} color={"black"}/>
+            </View>
+    
+            :
+
+            <View style={{marginTop: Constants.statusBarHeight}} className="flex-1 bg-gray-100 pt-3">
+                {/* <View className="w-full h-16 justify-end flex-row pt-7 pr-10" 
                     style={{marginTop: Constants.statusBarHeight}}
                 >
                     <Pressable>
                         <Text>skip</Text>
                     </Pressable>
-                </View>
-                <View className="w-full pl-3 gap-3 mb-10">
+                </View> */}
+                <View className="w-full pl-3 gap-3 mb-6">
                     <Text>TrainyApp</Text>
                     <Text className="font-semibold text-3xl">Welcome Back!</Text>
                     <Text className="text-gray-500">Sing in to continue your journey.</Text>
                 </View>
-
-                <View className="gap-6">
+                
+                <View className="gap-5">
+                    {
+                        logging? '':
+                        <View className="w-full justify-center items-center gap-1">
+                            <Text className="self-start pl-5">Name</Text>
+                            <TextInput
+                                className="bg-white rounded-2xl w-[90%] h-14 pl-6"
+                                placeholder="Name" 
+                                value={name}
+                                onChangeText={(text) => updateInput('name', text)}
+                            />
+                        </View>
+                    }
                     <View className="w-full justify-center items-center gap-1">
                         <Text className="self-start pl-5">Email</Text>
                         <TextInput
-                            className="bg-white rounded-2xl w-[90%] h-14 pl-6"
+                            className={`bg-white rounded-2xl w-[90%] h-14 pl-6`}
                             placeholder="Email"
+                            inputMode="email"
                             value={email}
-                            onChangeText={(text) => setEmail(text)} 
+                            onChangeText={(text) => updateInput('email', text)} 
                         />
                     </View>
                     
@@ -81,7 +80,7 @@ export default function Login({setToken}){
                                 className="bg-white rounded-2xl w-[90%] h-14 pl-6"
                                 placeholder="Password" 
                                 value={password}
-                                onChangeText={(text) => setPassword(text)}
+                                onChangeText={(text) => updateInput('password', text)}
                             />
                         </View>
                         {logging?
@@ -92,6 +91,8 @@ export default function Login({setToken}){
                                 <TextInput
                                     className="bg-white rounded-2xl w-[90%] h-14 pl-6"
                                     placeholder="Confirm Password" 
+                                    value={confirmPassword}
+                                    onChangeText={(text) => updateInput('confirmPassword', text)}
                                 />
                             </View>
                         }
@@ -99,7 +100,7 @@ export default function Login({setToken}){
                     
                 </View>
                 <View className="w-full h-56 justify-around items-center">
-                    <Pressable className="w-[90%] bg-[#1B48F9] py-3 rounded-3xl" onPress={auth}>
+                    <Pressable className="w-[90%] bg-[#1B48F9] py-3 rounded-3xl" onPress={handleAuth}>
                         <Text className="text-center text-white text-lg">{logging? 'Sing in': 'Sing Up'}</Text>
                     </Pressable>
                     <Text>or</Text>
@@ -113,11 +114,12 @@ export default function Login({setToken}){
                     <Text className="text-gray-500">
                         {logging? "Don't have an account?" : "Do you already have an account?"}
                     </Text>
-                    <Pressable onPress={() => setLogging(!logging)}>
+                    <Pressable onPress={toggleLogging}>
                         <Text className="font-bold">{logging? 'Sing Up' : 'Sing in'}</Text>
                     </Pressable>
                 </View>
             </View>
+        }
         </>
     )
 }
