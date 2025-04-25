@@ -2,6 +2,7 @@ import { useAuthStore } from "../../../store/authStore"
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { axiosInstance } from "../../../globalAxios";
 import Constants from "expo-constants"
+import { Alert } from "react-native";
 
 export default function logingFetching(name, email, password, confirmPassword){
     const { logging, updateLoading, updateToken } = useAuthStore()
@@ -14,8 +15,7 @@ export default function logingFetching(name, email, password, confirmPassword){
             }
         }
     
-    const auth = () => {
-        if(email.length == 0 || password.length == 0) return 
+    const auth = () => { 
         updateLoading(true)
         if(logging){
             
@@ -27,8 +27,9 @@ export default function logingFetching(name, email, password, confirmPassword){
             .then((response) => {
                 console.log(response)
                 addToken(response.data.data.token)
+                Alert.alert('Congratulation', response.data.message)
             }).catch((error) => {
-                alert(error.response.data.message)
+                Alert.alert('Error' ,error.response.data.message)
             })
             .finally(() => {
                 updateLoading(false)
@@ -45,14 +46,16 @@ export default function logingFetching(name, email, password, confirmPassword){
                 .then((response) => {
                     console.log(response)
                     addToken(response.data.data.token)
-                    alert('exito')
+                    Alert.alert('Bienvenido' ,response.data.message)
                 })
                 .catch((error) => {
-                    alert(error.response.data.message)
+                    Alert.alert('Error' ,error.response.data.message)
                 })
                 .finally(() => {
                     updateLoading(false)
                 })
+            }else{
+                Alert.alert('Error', 'Las contraseñas no coinciden')
             }
             updateLoading(false)
         }

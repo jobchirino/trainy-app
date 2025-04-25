@@ -3,7 +3,6 @@ import Constants from "expo-constants"
 import Feather from '@expo/vector-icons/Feather';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
 import AntDesign from '@expo/vector-icons/AntDesign';
-import { useState } from "react";
 import { useAuthStore } from "../../../store/authStore";
 import logingFetching from "./authService";
 
@@ -16,7 +15,9 @@ export default function Login(){
         email, 
         password, 
         confirmPassword, 
-        updateInput
+        seePassword,
+        updateInput,
+        toggleSeePassword
     } = useAuthStore()
 
     const { auth } = logingFetching(name, email, password, confirmPassword)
@@ -45,28 +46,28 @@ export default function Login(){
                 </View> */}
                 <View className="w-full pl-3 gap-3 mb-6">
                     <Text>TrainyApp</Text>
-                    <Text className="font-semibold text-3xl">Welcome Back!</Text>
-                    <Text className="text-gray-500">Sing in to continue your journey.</Text>
+                    <Text className="font-semibold text-3xl">Bienvenido de vuelta!</Text>
+                    <Text className="text-gray-500">Inicia sesión para continuar tu viaje.</Text>
                 </View>
                 
                 <View className="gap-5">
                     {
                         logging? '':
                         <View className="w-full justify-center items-center gap-1">
-                            <Text className="self-start pl-5">Name</Text>
+                            <Text className="self-start pl-5">Nombre</Text>
                             <TextInput
                                 className="bg-white rounded-2xl w-[90%] h-14 pl-6"
-                                placeholder="Name" 
+                                placeholder="Jhon Doe" 
                                 value={name}
                                 onChangeText={(text) => updateInput('name', text)}
                             />
                         </View>
                     }
                     <View className="w-full justify-center items-center gap-1">
-                        <Text className="self-start pl-5">Email</Text>
+                        <Text className="self-start pl-5">Correo electronico</Text>
                         <TextInput
                             className={`bg-white rounded-2xl w-[90%] h-14 pl-6`}
-                            placeholder="Email"
+                            placeholder="jhondoe@trainy.com"
                             inputMode="email"
                             value={email}
                             onChangeText={(text) => updateInput('email', text)} 
@@ -75,25 +76,34 @@ export default function Login(){
                     
                     <View className={`w-full justify-center items-center ${logging? '': 'gap-6'} mb-3`}>
                         <View className="w-full justify-center items-center gap-1">
-                            <Text className="self-start pl-5">Password</Text>
+                            <Text className="self-start pl-5">Contraseña</Text>
                             <TextInput
                                 className="bg-white rounded-2xl w-[90%] h-14 pl-6"
-                                placeholder="Password" 
+                                placeholder="Contraseña" 
+                                secureTextEntry={seePassword}
                                 value={password}
                                 onChangeText={(text) => updateInput('password', text)}
                             />
+                            <Pressable className="absolute right-10 top-10" onPress={toggleSeePassword}>
+                                <AntDesign name="eyeo" size={24} color={seePassword? "black": 'gray'} />
+                            </Pressable>
+
                         </View>
                         {logging?
-                            <Text className="self-end pr-7 text-gray-500">Forgotten Password?</Text>
+                            <Pressable className="self-end pr-7 text-gray-500"><Text>Olvidaste tu contraseña?</Text></Pressable>
                             :
                             <View className="w-full justify-center items-center gap-1">
-                                <Text className="self-start pl-5">Confirm Password</Text>
+                                <Text className="self-start pl-5">Confirmar contraseña</Text>
                                 <TextInput
                                     className="bg-white rounded-2xl w-[90%] h-14 pl-6"
-                                    placeholder="Confirm Password" 
+                                    placeholder="Confirmar contraseña"
+                                    secureTextEntry={seePassword}
                                     value={confirmPassword}
                                     onChangeText={(text) => updateInput('confirmPassword', text)}
                                 />
+                                <Pressable className="absolute right-10 top-10" onPress={toggleSeePassword}>
+                                    <AntDesign name="eyeo" size={24} color={seePassword? "black": 'gray'} />
+                                </Pressable>
                             </View>
                         }
                     </View>
@@ -101,9 +111,9 @@ export default function Login(){
                 </View>
                 <View className="w-full h-56 justify-around items-center">
                     <Pressable className="w-[90%] bg-[#1B48F9] py-3 rounded-3xl" onPress={handleAuth}>
-                        <Text className="text-center text-white text-lg">{logging? 'Sing in': 'Sing Up'}</Text>
+                        <Text className="text-center text-white text-lg">{logging? 'Iniciar sesión': 'Registrarse'}</Text>
                     </Pressable>
-                    <Text>or</Text>
+                    <Text>o</Text>
                     <View className="flex-row gap-5">
                         <AntDesign name="apple-o" size={24} color="black" className="bg-white p-5 rounded-full"/>
                         <SimpleLineIcons name="social-google" size={24} color="black" className="bg-white p-5 rounded-full"/>
@@ -112,10 +122,10 @@ export default function Login(){
                 </View>
                 <View className="flex-1 flex-row gap-2 items-end justify-center pb-6">
                     <Text className="text-gray-500">
-                        {logging? "Don't have an account?" : "Do you already have an account?"}
+                        {logging? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
                     </Text>
                     <Pressable onPress={toggleLogging}>
-                        <Text className="font-bold">{logging? 'Sing Up' : 'Sing in'}</Text>
+                        <Text className="font-bold">{logging? 'Registrarse' : 'Iniciar sesión'}</Text>
                     </Pressable>
                 </View>
             </View>

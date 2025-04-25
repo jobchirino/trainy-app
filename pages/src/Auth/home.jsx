@@ -1,5 +1,4 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useAuthStore } from "../../../store/authStore";
 

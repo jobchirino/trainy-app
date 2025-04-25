@@ -12,7 +12,6 @@ export default function Main(){
             if(tokenAuth){
                 updateToken(true)
             }
-            console.log('token desde el main', tok)
         }
         getToken()
     }, [])
