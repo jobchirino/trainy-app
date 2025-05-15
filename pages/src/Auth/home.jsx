@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Pressable, Text, View } from "react-native";
 import { useAuthStore } from "../../../store/authStore";
+import { Modal } from "react-native-web";
 
 export default function HomeScreen(){
     const { updateToken, updateLoggin } = useAuthStore()

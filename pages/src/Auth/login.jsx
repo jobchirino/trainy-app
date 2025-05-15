@@ -16,6 +16,7 @@ export default function Login(){
         password, 
         confirmPassword, 
         seePassword,
+        errors,
         updateInput,
         toggleSeePassword
     } = useAuthStore()
@@ -56,34 +57,38 @@ export default function Login(){
                         <View className="w-full justify-center items-center gap-1">
                             <Text className="self-start pl-5">Nombre</Text>
                             <TextInput
-                                className="bg-white rounded-2xl w-[90%] h-14 pl-6"
-                                placeholder="Jhon Doe" 
+                                className="bg-white outline-none rounded-2xl w-[90%] h-14 pl-6"
+                                placeholder="Nombre" 
                                 value={name}
                                 onChangeText={(text) => updateInput('name', text)}
                             />
+                            <Text className="self-start pl-10 text-red-700">{errors.name? errors.name: ''}</Text>
                         </View>
                     }
                     <View className="w-full justify-center items-center gap-1">
                         <Text className="self-start pl-5">Correo electronico</Text>
                         <TextInput
-                            className={`bg-white rounded-2xl w-[90%] h-14 pl-6`}
-                            placeholder="jhondoe@trainy.com"
+                            className={`bg-white outline-none rounded-2xl w-[90%] h-14 pl-6`}
+                            placeholder="Correo"
                             inputMode="email"
                             value={email}
                             onChangeText={(text) => updateInput('email', text)} 
                         />
+                        <Text className="self-start pl-10 text-red-700">{errors.email? errors.email: ''}</Text>
                     </View>
                     
                     <View className={`w-full justify-center items-center ${logging? '': 'gap-6'} mb-3`}>
                         <View className="w-full justify-center items-center gap-1">
                             <Text className="self-start pl-5">Contraseña</Text>
                             <TextInput
-                                className="bg-white rounded-2xl w-[90%] h-14 pl-6"
+                                className="bg-white outline-none rounded-2xl w-[90%] h-14 pl-6"
                                 placeholder="Contraseña" 
                                 secureTextEntry={seePassword}
                                 value={password}
                                 onChangeText={(text) => updateInput('password', text)}
                             />
+                            <Text className="self-start pl-10 text-red-700">{errors.password? errors.password: ''}</Text>
+
                             <Pressable className="absolute right-10 top-10" onPress={toggleSeePassword}>
                                 <AntDesign name="eyeo" size={24} color={seePassword? "black": 'gray'} />
                             </Pressable>
@@ -95,22 +100,19 @@ export default function Login(){
                             <View className="w-full justify-center items-center gap-1">
                                 <Text className="self-start pl-5">Confirmar contraseña</Text>
                                 <TextInput
-                                    className="bg-white rounded-2xl w-[90%] h-14 pl-6"
+                                    className={`bg-white outline-none rounded-2xl w-[90%] h-14 pl-6 ${password == confirmPassword?'':  'border border-red-600'}`}
                                     placeholder="Confirmar contraseña"
                                     secureTextEntry={seePassword}
                                     value={confirmPassword}
                                     onChangeText={(text) => updateInput('confirmPassword', text)}
                                 />
-                                <Pressable className="absolute right-10 top-10" onPress={toggleSeePassword}>
-                                    <AntDesign name="eyeo" size={24} color={seePassword? "black": 'gray'} />
-                                </Pressable>
                             </View>
                         }
                     </View>
                     
                 </View>
                 <View className="w-full h-56 justify-around items-center">
-                    <Pressable className="w-[90%] bg-[#1B48F9] py-3 rounded-3xl" onPress={handleAuth}>
+                    <Pressable className="w-[90%] bg-[#1B48F9] disabled:bg-gray-600 py-3 rounded-3xl" onPress={handleAuth}>
                         <Text className="text-center text-white text-lg">{logging? 'Iniciar sesión': 'Registrarse'}</Text>
                     </Pressable>
                     <Text>o</Text>

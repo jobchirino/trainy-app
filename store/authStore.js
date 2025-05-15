@@ -9,12 +9,15 @@ export const useAuthStore = create((set) => ({
     password: '',
     confirmPassword: '',
     seePassword: true,
+    errors: {},
+    succesMessage: '',
 
     toggleSeePassword: () => set((state) => ({seePassword: !state.seePassword})), 
     toggleLogging:() => set((state) => ({logging: !state.logging})),
     updateInput: (name, value) => set(() => ({[name]: value})),
     updateLoading: (value) => set(() => ({loading: value})),
     updateToken: (value) => set(() => ({token: value})),
-    updateLoggin: (value) => set(() => ({logging: value}))
+    updateLoggin: (value) => set(() => ({logging: value})),
+    updateErrors: (value) => set(() => ({errors: value}))
     
 }))
