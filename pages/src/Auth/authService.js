@@ -5,7 +5,13 @@ import Constants from "expo-constants"
 import { Alert } from "react-native";
 
 export default function logingFetching(name, email, password, confirmPassword){
-    const { logging, updateLoading, updateToken, updateErrors } = useAuthStore()
+    const { logging, updateLoading, updateToken, updateErrors, updateInput } = useAuthStore()
+    const clearInputs = () => {
+        updateInput('name', '')
+        updateInput('email', '')
+        updateInput('password', '')
+        updateInput('confirmPassword', '')
+    }
     const addToken = async (value) => {
             try {
                 await AsyncStorage.setItem('token', value)
@@ -28,7 +34,8 @@ export default function logingFetching(name, email, password, confirmPassword){
                 console.log(response)
                 addToken(response.data.data.token)
                 updateErrors('')
-                // ('Congratulation', response.data.message)
+                clearInputs()
+                Alert.alert('Congratulation', response.data.message)
             }).catch((error) => {
                 updateErrors(error.response.data.errors)
             })
@@ -48,6 +55,7 @@ export default function logingFetching(name, email, password, confirmPassword){
                     console.log(response)
                     addToken(response.data.data.token)
                     updateErrors('')
+                    clearInputs()
                     Alert.alert('Bienvenido' ,response.data.message)
                 })
                 .catch((error) => {

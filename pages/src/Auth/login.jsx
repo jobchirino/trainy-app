@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Constants from "expo-constants"
 import Feather from '@expo/vector-icons/Feather';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
@@ -51,7 +51,7 @@ export default function Login(){
                     <Text className="text-gray-500">Inicia sesión para continuar tu viaje.</Text>
                 </View>
                 
-                <View className="gap-5">
+                <ScrollView contentContainerStyle={{gap: 15, marginBottom: -100}}>
                     {
                         logging? '':
                         <View className="w-full justify-center items-center gap-1">
@@ -62,7 +62,10 @@ export default function Login(){
                                 value={name}
                                 onChangeText={(text) => updateInput('name', text)}
                             />
-                            <Text className="self-start pl-10 text-red-700">{errors.name? errors.name: ''}</Text>
+                            {errors.name? 
+                                <Text className="self-start pl-10 text-red-700">{ errors.name }</Text>
+                                : ''
+                            }
                         </View>
                     }
                     <View className="w-full justify-center items-center gap-1">
@@ -74,10 +77,13 @@ export default function Login(){
                             value={email}
                             onChangeText={(text) => updateInput('email', text)} 
                         />
-                        <Text className="self-start pl-10 text-red-700">{errors.email? errors.email: ''}</Text>
+                        {errors.email? 
+                            <Text className="self-start pl-10 text-red-700">{ errors.email }</Text>
+                            : ''
+                        }
                     </View>
                     
-                    <View className={`w-full justify-center items-center ${logging? '': 'gap-6'} mb-3`}>
+                    <View className={`w-full ${logging? '': 'gap-6'}`}>
                         <View className="w-full justify-center items-center gap-1">
                             <Text className="self-start pl-5">Contraseña</Text>
                             <TextInput
@@ -87,7 +93,10 @@ export default function Login(){
                                 value={password}
                                 onChangeText={(text) => updateInput('password', text)}
                             />
-                            <Text className="self-start pl-10 text-red-700">{errors.password? errors.password: ''}</Text>
+                            {errors.email? 
+                                <Text className="self-start pl-10 text-red-700">{ errors.email }</Text>
+                                : ''
+                            }
 
                             <Pressable className="absolute right-10 top-10" onPress={toggleSeePassword}>
                                 <AntDesign name="eyeo" size={24} color={seePassword? "black": 'gray'} />
@@ -109,8 +118,8 @@ export default function Login(){
                             </View>
                         }
                     </View>
-                    
-                </View>
+                </ScrollView>
+                
                 <View className="w-full h-56 justify-around items-center">
                     <Pressable className="w-[90%] bg-[#1B48F9] disabled:bg-gray-600 py-3 rounded-3xl" onPress={handleAuth}>
                         <Text className="text-center text-white text-lg">{logging? 'Iniciar sesión': 'Registrarse'}</Text>
@@ -122,12 +131,12 @@ export default function Login(){
                         <Feather name="facebook" size={24} color="black" className="bg-white p-5 rounded-full"/>
                     </View>
                 </View>
-                <View className="flex-1 flex-row gap-2 items-end justify-center pb-6">
-                    <Text className="text-gray-500">
+                <View className="flex-1 flex-row gap-2 items-end justify-center">
+                    <Text className="text-gray-500 text-xl">
                         {logging? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
                     </Text>
                     <Pressable onPress={toggleLogging}>
-                        <Text className="font-bold">{logging? 'Registrarse' : 'Iniciar sesión'}</Text>
+                        <Text className="font-bold text-xl">{logging? 'Registrarse' : 'Iniciar sesión'}</Text>
                     </Pressable>
                 </View>
             </View>
