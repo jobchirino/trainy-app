@@ -3,6 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { axiosInstance } from "../../../globalAxios";
 import Constants from "expo-constants"
 import { Alert } from "react-native";
+import { showMessage } from "react-native-flash-message";
 
 export default function logingFetching(name, email, password, confirmPassword){
     const { logging, updateLoading, updateToken, updateErrors, updateInput } = useAuthStore()
@@ -35,7 +36,10 @@ export default function logingFetching(name, email, password, confirmPassword){
                 addToken(response.data.data.token)
                 updateErrors('')
                 clearInputs()
-                Alert.alert('Congratulation', response.data.message)
+                showMessage({
+                    message: response.data.message,
+                    type: "success"
+                })
             }).catch((error) => {
                 updateErrors(error.response.data.errors)
             })
@@ -56,7 +60,11 @@ export default function logingFetching(name, email, password, confirmPassword){
                     addToken(response.data.data.token)
                     updateErrors('')
                     clearInputs()
-                    Alert.alert('Bienvenido' ,response.data.message)
+                    showMessage({
+                        message: response.data.message,
+                        type: "success"
+                    })
+
                 })
                 .catch((error) => {
                     updateErrors(error.response.data.errors)
@@ -64,8 +72,9 @@ export default function logingFetching(name, email, password, confirmPassword){
                 .finally(() => {
                     updateLoading(false)
                 })
+            }else{
+                updateLoading(false)
             }
-            updateLoading(false)
         }
     }
 

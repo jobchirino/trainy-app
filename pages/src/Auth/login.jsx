@@ -1,10 +1,12 @@
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View, KeyboardAvoidingView, KeyboardAvoidingViewBase } from "react-native";
 import Constants from "expo-constants"
 import Feather from '@expo/vector-icons/Feather';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import { useAuthStore } from "../../../store/authStore";
 import logingFetching from "./authService";
+import { showMessage } from "react-native-flash-message";
+import { Platform } from "react-native";
 
 export default function Login(){
     const { 
@@ -18,13 +20,19 @@ export default function Login(){
         seePassword,
         errors,
         updateInput,
-        toggleSeePassword
+        toggleSeePassword,
+        clearInputs
     } = useAuthStore()
 
     const { auth } = logingFetching(name, email, password, confirmPassword)
 
     const handleAuth = () => {
         auth()
+    }
+
+    const handleToggleLogging = () => {
+        toggleLogging()
+        clearInputs()
     }
 
     return(
@@ -37,7 +45,7 @@ export default function Login(){
     
             :
 
-            <View style={{marginTop: Constants.statusBarHeight}} className="flex-1 bg-gray-100 pt-3">
+            <KeyboardAvoidingView style={{marginTop: Constants.statusBarHeight}} className="pt-4">
                 {/* <View className="w-full h-16 justify-end flex-row pt-7 pr-10" 
                     style={{marginTop: Constants.statusBarHeight}}
                 >
@@ -45,13 +53,13 @@ export default function Login(){
                         <Text>skip</Text>
                     </Pressable>
                 </View> */}
-                <View className="w-full pl-3 gap-3 mb-6">
+                <View className="w-full pl-3 gap-1 mb-4">
                     <Text>TrainyApp</Text>
                     <Text className="font-semibold text-3xl">Bienvenido de vuelta!</Text>
                     <Text className="text-gray-500">Inicia sesión para continuar tu viaje.</Text>
                 </View>
                 
-                <ScrollView contentContainerStyle={{gap: 15, marginBottom: -100}}>
+                <ScrollView contentContainerStyle={{gap: 10, marginBottom: 20}}> 
                     {
                         logging? '':
                         <View className="w-full justify-center items-center gap-1">
@@ -68,7 +76,7 @@ export default function Login(){
                             }
                         </View>
                     }
-                    <View className="w-full justify-center items-center gap-1">
+                    <View className="w-full justify-center items-center gap-1" >
                         <Text className="self-start pl-5">Correo electronico</Text>
                         <TextInput
                             className={`bg-white outline-none rounded-2xl w-[90%] h-14 pl-6`}
@@ -83,7 +91,7 @@ export default function Login(){
                         }
                     </View>
                     
-                    <View className={`w-full ${logging? '': 'gap-6'}`}>
+                    <View className={`w-full ${logging? '': 'gap-4'}`}>
                         <View className="w-full justify-center items-center gap-1">
                             <Text className="self-start pl-5">Contraseña</Text>
                             <TextInput
@@ -93,8 +101,8 @@ export default function Login(){
                                 value={password}
                                 onChangeText={(text) => updateInput('password', text)}
                             />
-                            {errors.email? 
-                                <Text className="self-start pl-10 text-red-700">{ errors.email }</Text>
+                            {errors.password? 
+                                <Text className="self-start pl-10 text-red-700">{ errors.password }</Text>
                                 : ''
                             }
 
@@ -106,7 +114,7 @@ export default function Login(){
                         {logging?
                             <Pressable className="self-end pr-7 text-gray-500"><Text>Olvidaste tu contraseña?</Text></Pressable>
                             :
-                            <View className="w-full justify-center items-center gap-1">
+                            <View behavior={'padding'} className="w-full justify-center items-center gap-1">
                                 <Text className="self-start pl-5">Confirmar contraseña</Text>
                                 <TextInput
                                     className={`bg-white outline-none rounded-2xl w-[90%] h-14 pl-6 ${password == confirmPassword?'':  'border border-red-600'}`}
@@ -120,7 +128,7 @@ export default function Login(){
                     </View>
                 </ScrollView>
                 
-                <View className="w-full h-56 justify-around items-center">
+                <View className="w-full  h-[25%] gap-2 items-center mb-7">
                     <Pressable className="w-[90%] bg-[#1B48F9] disabled:bg-gray-600 py-3 rounded-3xl" onPress={handleAuth}>
                         <Text className="text-center text-white text-lg">{logging? 'Iniciar sesión': 'Registrarse'}</Text>
                     </Pressable>
@@ -131,15 +139,15 @@ export default function Login(){
                         <Feather name="facebook" size={24} color="black" className="bg-white p-5 rounded-full"/>
                     </View>
                 </View>
-                <View className="flex-1 flex-row gap-2 items-end justify-center">
+                <View className="flex-row gap-2 items-end justify-center">
                     <Text className="text-gray-500 text-xl">
                         {logging? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
                     </Text>
-                    <Pressable onPress={toggleLogging}>
+                    <Pressable onPress={handleToggleLogging}>
                         <Text className="font-bold text-xl">{logging? 'Registrarse' : 'Iniciar sesión'}</Text>
                     </Pressable>
                 </View>
-            </View>
+            </KeyboardAvoidingView>
         }
         </>
     )

@@ -18,6 +18,12 @@ export const useAuthStore = create((set) => ({
     updateLoading: (value) => set(() => ({loading: value})),
     updateToken: (value) => set(() => ({token: value})),
     updateLoggin: (value) => set(() => ({logging: value})),
-    updateErrors: (value) => set(() => ({errors: value}))
-    
+    updateErrors: (value) => set(() => ({errors: value})),
+    clearInputs : () => set(() => ({
+        name: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+        errors: {}
+    }))    
 }))
