@@ -5,7 +5,7 @@ import Constants from "expo-constants"
 import { Alert } from "react-native";
 import { showMessage } from "react-native-flash-message";
 
-export default function logingFetching(name, email, password, confirmPassword){
+export default function logingFetching(name, email, password, confirmPassword, isAthlete, isNutritionist, isTrainer){
     const { logging, updateLoading, updateToken, updateErrors, updateInput } = useAuthStore()
     const clearInputs = () => {
         updateInput('name', '')
@@ -24,58 +24,42 @@ export default function logingFetching(name, email, password, confirmPassword){
     
     const auth = () => { 
         updateLoading(true)
-        if(logging){
             
-            axiosInstance.post('/api/login', {
-                email: email,
-                password: password,
-                device_name: Constants.deviceName
+        axiosInstance.post(logging? '/api/login' : '/api/register', logging? {
+            email: email,
+            password: password,
+            device_name: Constants.deviceName
+        } : 
+        {
+            name: name,
+            email: email,
+            password: password,
+            password_confirmation: confirmPassword,
+            is_athlete: isAthlete,
+            is_nutritionist: isNutritionist,
+            is_trainer: isTrainer
+        })
+        .then((response) => {
+            console.log(response)
+            addToken(response.data.data.token)
+            updateErrors('')
+            clearInputs()
+            showMessage({
+                message: response.data.message,
+                type: "success"
             })
-            .then((response) => {
-                console.log(response)
-                addToken(response.data.data.token)
-                updateErrors('')
-                clearInputs()
+        }).catch((error) => {
+            if(error.response.status !== 422 && error.response.status !== 200){
                 showMessage({
-                    message: response.data.message,
-                    type: "success"
+                    message: error.response.data.message,
+                    type: "danger" 
                 })
-            }).catch((error) => {
-                updateErrors(error.response.data.errors)
-            })
-            .finally(() => {
-                updateLoading(false)
-            })
-        }
-
-        if(!logging){
-            if(password == confirmPassword){
-                axiosInstance.post('/api/register', {
-                    name: name,
-                    email: email,
-                    password: password
-                })
-                .then((response) => {
-                    console.log(response)
-                    addToken(response.data.data.token)
-                    updateErrors('')
-                    clearInputs()
-                    showMessage({
-                        message: response.data.message,
-                        type: "success"
-                    })
-
-                })
-                .catch((error) => {
-                    updateErrors(error.response.data.errors)
-                })
-                .finally(() => {
-                    updateLoading(false)
-                })
-            }else{
-                updateLoading(false)
             }
-        }
+            updateErrors(error.response.data.errors)
+        })
+        .finally(() => {
+            updateLoading(false)
+        })
     }
 
     return { auth }

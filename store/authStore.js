@@ -8,6 +8,9 @@ export const useAuthStore = create((set) => ({
     email: '',
     password: '',
     confirmPassword: '',
+    isAthlete: false,
+    isNutritionist: false,
+    isTrainer: false,
     seePassword: true,
     errors: {},
     succesMessage: '',
@@ -24,6 +27,9 @@ export const useAuthStore = create((set) => ({
         email: '',
         password: '',
         confirmPassword: '',
+        isAthlete: false,
+        isNutritionist: false,
+        isTrainer: false,
         errors: {}
     }))    
 }))
