@@ -6,7 +6,7 @@ import { Alert } from "react-native";
 import { showMessage } from "react-native-flash-message";
 
 export default function logingFetching(name, email, password, confirmPassword, isAthlete, isNutritionist, isTrainer){
-    const { logging, updateLoading, updateToken, updateErrors, updateInput } = useAuthStore()
+    const { logging, updateLoading, updateToken, updateErrors, updateInput, updateDataUser } = useAuthStore()
     const clearInputs = () => {
         updateInput('name', '')
         updateInput('email', '')
@@ -14,13 +14,13 @@ export default function logingFetching(name, email, password, confirmPassword, i
         updateInput('confirmPassword', '')
     }
     const addToken = async (value) => {
-            try {
-                await AsyncStorage.setItem('token', value)
-                updateToken(true)
-            } catch (error) {
-                alert(error)
-            }
+        try {
+            await AsyncStorage.setItem('token', value)
+            updateToken(true)
+        } catch (error) {
+            alert(error)
         }
+    }
     
     const auth = () => { 
         updateLoading(true)
@@ -43,6 +43,10 @@ export default function logingFetching(name, email, password, confirmPassword, i
             console.log(response)
             addToken(response.data.data.token)
             updateErrors('')
+            // if(logging && isAthlete){
+            //     null
+            // }
+            updateDataUser(response.data.data)
             clearInputs()
             showMessage({
                 message: response.data.message,

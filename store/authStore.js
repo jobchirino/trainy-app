@@ -13,7 +13,7 @@ export const useAuthStore = create((set) => ({
     isTrainer: false,
     seePassword: true,
     errors: {},
-    succesMessage: '',
+    dataUser: '',
 
     toggleSeePassword: () => set((state) => ({seePassword: !state.seePassword})), 
     toggleLogging:() => set((state) => ({logging: !state.logging})),
@@ -22,6 +22,7 @@ export const useAuthStore = create((set) => ({
     updateToken: (value) => set(() => ({token: value})),
     updateLoggin: (value) => set(() => ({logging: value})),
     updateErrors: (value) => set(() => ({errors: value})),
+    updateDataUser: (value) => set(() => ({dataUser: value})),
     clearInputs : () => set(() => ({
         name: '',
         email: '',
@@ -29,7 +30,7 @@ export const useAuthStore = create((set) => ({
         confirmPassword: '',
         isAthlete: false,
         isNutritionist: false,
-        isTrainer: false,
+        // isTrainer: false,
         errors: {}
     }))    
 }))
