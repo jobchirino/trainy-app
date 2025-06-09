@@ -1,10 +1,9 @@
 import { showMessage } from "react-native-flash-message";
 import { axiosInstance } from "../../../globalAxios";
 import { useAuthStore } from "../../../store/authStore";
-import axios from "axios";
 
 export default function trainerFormService (idNumber, address, certificationImg, gymName) {
-    const { updateErrors, dataUser, updateLoading, updateInput } = useAuthStore()
+    const { updateErrors, dataUser, updateLoading, updateInput, login } = useAuthStore()
 
     const formData = new FormData()
     formData.append('user_id', dataUser.user.id)
@@ -24,11 +23,13 @@ export default function trainerFormService (idNumber, address, certificationImg,
             
         }).then((response) => {
             console.log(response)
-            // console.log(response.data.data.user)
-            showMessage({
-                message: response.data.message,
-                type: "success"
-            })
+            login(dataUser.token)
+            setTimeout(() => {
+                showMessage({
+                    message: response.data.message,
+                    type: "success"
+                })
+            }, 1000);
             updateInput('isTrainer', false)
             updateErrors('')
     
@@ -36,11 +37,12 @@ export default function trainerFormService (idNumber, address, certificationImg,
             console.log(error.response)
             if(error.response.status !== 422 && error.response.status !== 200){
                 showMessage({
-                    message: error.response.data.message,
+                    message: 'Ocurrió un error desconocido',
                     type: "danger" 
                 })
+            }else{
+                updateErrors(error.response.data.errors)
             }
-            updateErrors(error.response.data.errors)
         }).finally(() => {
             updateLoading(false)
         })

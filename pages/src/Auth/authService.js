@@ -1,27 +1,17 @@
 import { useAuthStore } from "../../../store/authStore"
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { axiosInstance } from "../../../globalAxios";
 import Constants from "expo-constants"
-import { Alert } from "react-native";
 import { showMessage } from "react-native-flash-message";
 
 export default function logingFetching(name, email, password, confirmPassword, isAthlete, isNutritionist, isTrainer){
-    const { logging, updateLoading, updateToken, updateErrors, updateInput, updateDataUser } = useAuthStore()
+    const { logging, updateLoading, updateToken, updateErrors, updateInput, updateDataUser, login } = useAuthStore()
     const clearInputs = () => {
         updateInput('name', '')
         updateInput('email', '')
         updateInput('password', '')
         updateInput('confirmPassword', '')
     }
-    const addToken = async (value) => {
-        try {
-            await AsyncStorage.setItem('token', value)
-            updateToken(true)
-        } catch (error) {
-            alert(error)
-        }
-    }
-    
+
     const auth = () => { 
         updateLoading(true)
             
@@ -41,17 +31,21 @@ export default function logingFetching(name, email, password, confirmPassword, i
         })
         .then((response) => {
             console.log(response)
-            addToken(response.data.data.token)
+            
+            if(!logging && isTrainer){
+                updateToken(response.data.data.token)
+            }else{
+                login(response.data.data.token)
+            }
             updateErrors('')
-            // if(logging && isAthlete){
-            //     null
-            // }
             updateDataUser(response.data.data)
             clearInputs()
-            showMessage({
-                message: response.data.message,
-                type: "success"
-            })
+            setTimeout(() => {
+                showMessage({
+                    message: response.data.message,
+                    type: "success"
+                })
+            }, 500);
         }).catch((error) => {
             if(error.response.status !== 422 && error.response.status !== 200){
                 showMessage({

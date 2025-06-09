@@ -4,7 +4,6 @@ import * as ImagePicker from "expo-image-picker"
 import { Pressable } from "react-native";
 import { useTrainerFormStore } from "../../../store/trainerFormStore";
 import { useAuthStore } from "../../../store/authStore";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import trainerFormService from "./trainerFormService";
 import AuthHeader from "../../../components/authHeader";
@@ -24,9 +23,6 @@ export default function TrainerForm(){
     const {
         loading,
         errors,
-        updateDataUser,
-        updateToken, 
-        updateLoggin
     } = useAuthStore()
     
     // const logOut = async () => {
@@ -52,8 +48,6 @@ export default function TrainerForm(){
            console.log(certificationImg)
        }
     }
-    'file:///data/user/0/host.exp.exponent/cache/ExperienceData/%2540anonymous%252Ftrainy-app-13d2e531-dc1b-45de-b565-ce4e7946d65d/ImagePicker/aa93d294-f4c1-4a73-a08d-a84f247e2db7.png'
-
     const { sendData } = trainerFormService(idNumber, address, certificationImg, gymName)
     const handleData = () => {
         sendData()
@@ -112,15 +106,16 @@ export default function TrainerForm(){
                         </View>
                         <View className="w-full justify-center items-center gap-4">
                             <Text className="self-start pl-5">Adjunta tus certificaciones</Text>
-                            <View className="flex-row w-full pl-8">
+                            <View className="flex-row w-full pl-8 items-center gap-3">
                                 {
-                                    certificationImg? <Image source={{uri: certificationImg.uri}} style={{width: 70, height: 100}}/>
-                                    : 
-                                    <Pressable className="p-2 bg-slate-600 rounded-xl items-center flex-row gap-2" onPress={pickImages}>
-                                        <Text className="text-white">Subir</Text>
-                                        <AntDesign name="upload" size={24} color="white" />
-                                    </Pressable>
+                                    certificationImg? 
+                                    <Image source={{uri: certificationImg.uri}} style={{width: 70, height: 100}}/>
+                                    : ''
                                 }
+                                <Pressable className="p-2 bg-slate-600 rounded-xl items-center flex-row gap-2 h-12" onPress={pickImages}>
+                                    <Text className="text-white">{certificationImg? 'Cambiar archivo' : 'Subir'}</Text>
+                                    <AntDesign name="upload" size={24} color="white" />
+                                </Pressable>
                             </View>
                             {errors.certification? 
                                 <Text className="self-start pl-8 text-red-700">{ errors.certification }</Text>

@@ -1,9 +1,10 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 
 export const useAuthStore = create((set) => ({
-    token: false,
+    token: null,
+    registerToken: null,
     logging: true,
-    loading: false,
     name: '',
     email: '',
     password: '',
@@ -19,7 +20,7 @@ export const useAuthStore = create((set) => ({
     toggleLogging:() => set((state) => ({logging: !state.logging})),
     updateInput: (name, value) => set(() => ({[name]: value})),
     updateLoading: (value) => set(() => ({loading: value})),
-    updateToken: (value) => set(() => ({token: value})),
+    updateToken: (value) => set(() => ({registerToken: value})),
     updateLoggin: (value) => set(() => ({logging: value})),
     updateErrors: (value) => set(() => ({errors: value})),
     updateDataUser: (value) => set(() => ({dataUser: value})),
@@ -30,7 +31,28 @@ export const useAuthStore = create((set) => ({
         confirmPassword: '',
         isAthlete: false,
         isNutritionist: false,
-        // isTrainer: false,
+        isTrainer: false,
         errors: {}
-    }))    
+    })),
+    login: async (token) => {
+      try {
+        await AsyncStorage.setItem('token', token);
+        set({ token: token });
+      } catch (e) {
+        console.error('Error al guardar el token en AsyncStorage:', e);
+      }
+    },
+
+    logout: async () => {
+      try {
+        await AsyncStorage.removeItem('token');
+        set({
+            token: null,
+            registerToken: null,
+            logging: true 
+        });
+      } catch (e) {
+        console.error('Error al eliminar el token de AsyncStorage:', e);
+      }
+    }
 }))

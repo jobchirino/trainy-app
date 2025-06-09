@@ -1,13 +1,11 @@
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View, KeyboardAvoidingView, KeyboardAvoidingViewBase } from "react-native";
+import { ActivityIndicator, Pressable, Text, View, KeyboardAvoidingView } from "react-native";
 import Constants from "expo-constants"
 import Feather from '@expo/vector-icons/Feather';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import { useAuthStore } from "../../../store/authStore";
 import logingFetching from "./authService";
-import { AdvancedCheckbox } from "react-native-advanced-checkbox";
 import AuthHeader from "../../../components/authHeader";
-import TrainerForm from "../trainerForm/trainerForm";
 import LoginInputs from "./loginInputs";
 
 export default function Login(){
