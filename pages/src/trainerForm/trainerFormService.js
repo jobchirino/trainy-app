@@ -1,9 +1,11 @@
 import { showMessage } from "react-native-flash-message";
 import { axiosInstance } from "../../../globalAxios";
 import { useAuthStore } from "../../../store/authStore";
+import { useTrainerFormStore } from "../../../store/trainerFormStore";
 
 export default function trainerFormService (idNumber, address, certificationImg, gymName) {
     const { updateErrors, dataUser, updateLoading, updateInput, login } = useAuthStore()
+    const { clearInputs } = useTrainerFormStore()
 
     const formData = new FormData()
     formData.append('user_id', dataUser.user.id)
@@ -32,7 +34,7 @@ export default function trainerFormService (idNumber, address, certificationImg,
             }, 1000);
             updateInput('isTrainer', false)
             updateErrors('')
-    
+            clearInputs()
         }).catch((error) => {
             console.log(error.response)
             if(error.response.status !== 422 && error.response.status !== 200){

@@ -7,6 +7,7 @@ import { useAuthStore } from "../../../store/authStore";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import trainerFormService from "./trainerFormService";
 import AuthHeader from "../../../components/authHeader";
+import Input from "../../../components/input";
 
 export default function TrainerForm(){    
     const {
@@ -17,7 +18,6 @@ export default function TrainerForm(){
         
         uploadImage,
         updateInput,
-        clearInputs
     } = useTrainerFormStore()
     
     const {
@@ -51,7 +51,6 @@ export default function TrainerForm(){
     const { sendData } = trainerFormService(idNumber, address, certificationImg, gymName)
     const handleData = () => {
         sendData()
-        clearInputs()
     }
     return(
         <>
@@ -64,46 +63,36 @@ export default function TrainerForm(){
                 <View style={{marginTop: Constants.statusBarHeight}} className="pt-4">
                     <AuthHeader />
                     <View className="w-full items-center gap-5">
-                        <View className="w-full justify-center items-center gap-4">
-                            <Text className="self-start pl-5">Cedula de identidad</Text>
-                            <TextInput
-                                className="bg-white outline-none rounded-xl w-[90%] h-11 pl-6"
-                                placeholder="10000000" 
-                                inputMode="numeric"
-                                value={idNumber}
-                                onChangeText={(text) => updateInput('idNumber', text)}
-                            />
-                            {errors.id_number? 
-                                <Text className="self-start pl-8 text-red-700">{ errors.id_number }</Text>
-                                : ''
-                            }
-                        </View>
-                        <View className="w-full justify-center items-center gap-4">
-                            <Text className="self-start pl-5">Dirección</Text>
-                            <TextInput
-                                className="bg-white outline-none rounded-xl w-[90%] h-11 pl-6"
-                                placeholder="Dirección" 
-                                value={address}
-                                onChangeText={(text) => updateInput('address', text)}
-                            />
-                            {errors.address? 
-                                <Text className="self-start pl-8 text-red-700">{ errors.address }</Text>
-                                : ''
-                            }
-                        </View>
-                        <View className="w-full justify-center items-center gap-4">
-                            <Text className="self-start pl-5">Gimnasio en el que trabajas</Text>
-                            <TextInput
-                                className="bg-white outline-none rounded-xl w-[90%] h-11 pl-6"
-                                placeholder="Nombre del gimnasio" 
-                                value={gymName}
-                                onChangeText={(text) => updateInput('gymName', text)}
-                            />
-                            {errors.gym_name? 
-                                <Text className="self-start pl-8 text-red-700">{ errors.gym_name }</Text>
-                                : ''
-                            }
-                        </View>
+                        
+                        <Input 
+                            label={'Cedula de identidad'}
+                            password={false}
+                            state={idNumber}
+                            nameState={'idNumber'}
+                            errors={errors.id_number}
+                            inputMode={'numeric'}
+                            updateInput={updateInput}
+                        />
+                        
+                        <Input 
+                            label={'Dirección'}
+                            password={false}
+                            state={address}
+                            nameState={'address'}
+                            errors={errors.address}
+                            inputMode={'text'}
+                            updateInput={updateInput}
+                        />
+
+                        <Input 
+                            label={'Gimnasio en el que trabajas'}
+                            password={false}
+                            state={gymName}
+                            nameState={'gymName'}
+                            errors={errors.gym_name}
+                            inputMode={'text'}
+                            updateInput={updateInput}
+                        />
                         <View className="w-full justify-center items-center gap-4">
                             <Text className="self-start pl-5">Adjunta tus certificaciones</Text>
                             <View className="flex-row w-full pl-8 items-center gap-3">
