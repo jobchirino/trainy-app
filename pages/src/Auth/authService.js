@@ -32,7 +32,7 @@ export default function logingFetching(name, email, password, confirmPassword, i
         .then((response) => {
             console.log(response)
             
-            if(!logging && isTrainer){
+            if(!logging && (isTrainer || isAthlete)){
                 updateToken(response.data.data.token)
             }else{
                 login(response.data.data.token)

@@ -49,7 +49,8 @@ export const useAuthStore = create((set) => ({
         set({
             token: null,
             registerToken: null,
-            logging: true 
+            logging: true,
+            dataUser: ''
         });
       } catch (e) {
         console.error('Error al eliminar el token de AsyncStorage:', e);

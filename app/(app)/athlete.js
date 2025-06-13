@@ -6,4 +6,4 @@ export default function AthletePage(){
             <Text>Pagina de atletas</Text>
         </View>
     )
-}
+} 

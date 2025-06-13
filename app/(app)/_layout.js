@@ -2,8 +2,10 @@ import { Tabs } from "expo-router";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import FlashMessage from "react-native-flash-message";
+import { useAuthStore } from "../../store/authStore";
 
 export default function TabsLayout(){
+    const { dataUser } = useAuthStore()
     return(
         <>
         <Tabs>
@@ -16,11 +18,21 @@ export default function TabsLayout(){
                 }}
             />
             <Tabs.Screen 
+                name="trainers"
+                options={{
+                    title: "Entrenadores",
+                    tabBarIcon: () => <MaterialCommunityIcons name="dumbbell" size={24} color="black" />,
+                    headerShown: false,
+                    href: dataUser.user.roles[0].name == "athlete"? '/trainers' : null
+                }}
+            />
+            <Tabs.Screen 
                 name="athlete"
                 options={{
                     title: "Atletas",
                     tabBarIcon: () => <MaterialCommunityIcons name="dumbbell" size={24} color="black" />,
                     headerShown: false,
+                    href: dataUser.user.roles[0].name == "trainer"? '/athlete' : null
                 }}
             />
             <Tabs.Screen 

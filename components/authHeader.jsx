@@ -2,7 +2,7 @@ import { View, Text } from "react-native"
 import { useAuthStore } from "../store/authStore"
 
 export default function AuthHeader(){
-    const { token } = useAuthStore()
+    const { dataUser } = useAuthStore()
     return(
         <>
             {/* <View className="w-full h-16 justify-end flex-row pt-7 pr-10" 
@@ -16,7 +16,7 @@ export default function AuthHeader(){
                 <Text>TrainyApp</Text>
                 <Text className="font-semibold text-3xl">Bienvenido de vuelta!</Text>
                 <Text className="text-gray-500">{
-                    token? 'Completa tus datos' :
+                    dataUser? 'Completa tus datos' :
                     'Inicia sesión para continuar tu viaje.'    
                 }</Text>
             </View>

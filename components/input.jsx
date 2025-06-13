@@ -17,6 +17,7 @@ export default function Input({label, password, state, nameState, errors, inputM
                 secureTextEntry={password? seePassword : false}
                 value={state}
                 onChangeText={(text) => updateInput(nameState, text)}
+                // selection={{start: 2, end: 20}}
             />
             {errors? 
                 <Text className="self-start pl-8 text-red-700">{ errors }</Text>
