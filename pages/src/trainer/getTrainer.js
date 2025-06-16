@@ -9,6 +9,7 @@ export default function useFetchTrainer(){
     const { updateTrainers } = useTrainerFormStore()
 
     useEffect(() => {
+        console.log('se hizo el fetch')
         axiosInstance.get('api/trainers', {
             headers: {
                 Authorization: `Bearer ${dataUser.token}`

@@ -13,8 +13,8 @@ export default function athleteFormService(age, weight, height, objective, activ
             age: age,
             weight: weight,
             height: height,
-            objective: objective,
-            activity_level: activityLevel
+            objective: objective.value,
+            activity_level: activityLevel.value
         },{
             headers: {
                 Authorization: `Bearer ${dataUser.token}`            
