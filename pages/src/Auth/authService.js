@@ -3,7 +3,7 @@ import { axiosInstance } from "../../../globalAxios";
 import Constants from "expo-constants"
 import { showMessage } from "react-native-flash-message";
 
-export default function logingFetching(name, email, password, confirmPassword, isAthlete, isNutritionist, isTrainer){
+export default function logingFetching(name, email, password, confirmPassword, isAthlete, isNutritionist, isTrainer, profileImage){
     const { logging, updateLoading, updateToken, updateErrors, updateInput, updateDataUser, login } = useAuthStore()
     const clearInputs = () => {
         updateInput('name', '')
@@ -12,22 +12,32 @@ export default function logingFetching(name, email, password, confirmPassword, i
         updateInput('confirmPassword', '')
     }
 
+    const formDataRegister = new FormData()
+
+    formDataRegister.append('name', name)
+    formDataRegister.append('email', email,)
+    formDataRegister.append('password', password)
+    formDataRegister.append('password_confirmation', confirmPassword)
+    formDataRegister.append('is_athlete', isAthlete? 1 : 0)
+    formDataRegister.append('is_nutritionist', isNutritionist? 1 : 0)
+    formDataRegister.append('is_trainer', isTrainer? 1 : 0)
+    formDataRegister.append('profile_image', profileImage)
+
     const auth = () => { 
         updateLoading(true)
-            
+        // console.log(profileImage)
+        console.log(formDataRegister)
+        console.log(name, email, password, confirmPassword, isAthlete, isNutritionist, isTrainer, profileImage)
         axiosInstance.post(logging? '/api/login' : '/api/register', logging? {
             email: email,
             password: password,
             device_name: Constants.deviceName
         } : 
+        formDataRegister,
         {
-            name: name,
-            email: email,
-            password: password,
-            password_confirmation: confirmPassword,
-            is_athlete: isAthlete,
-            is_nutritionist: isNutritionist,
-            is_trainer: isTrainer
+            headers:{
+                "Content-Type": 'multipart/form-data',
+            }
         })
         .then((response) => {
             console.log(response)
@@ -52,8 +62,10 @@ export default function logingFetching(name, email, password, confirmPassword, i
                     message: error.response.data.message,
                     type: "danger" 
                 })
+            }else{
+                updateErrors(error.response.data.errors)
             }
-            updateErrors(error.response.data.errors)
+            console.log(error.response)
         })
         .finally(() => {
             updateLoading(false)

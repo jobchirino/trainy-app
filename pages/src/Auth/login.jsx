@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, Text, View, KeyboardAvoidingView } from "react-native";
+import { ActivityIndicator, Pressable, Text, View, KeyboardAvoidingView, ScrollView } from "react-native";
 import Constants from "expo-constants"
 import Feather from '@expo/vector-icons/Feather';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
@@ -7,6 +7,7 @@ import { useAuthStore } from "../../../store/authStore";
 import logingFetching from "./authService";
 import AuthHeader from "../../../components/authHeader";
 import LoginInputs from "./loginInputs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Login(){
     const { 
@@ -20,10 +21,16 @@ export default function Login(){
         isAthlete,
         isNutritionist,
         isTrainer, 
+        profileImage,
         clearInputs
     } = useAuthStore()
 
-    const { auth } = logingFetching(name, email, password, confirmPassword, isAthlete, isNutritionist, isTrainer)
+    const { auth } = logingFetching(
+        name, email, 
+        password, confirmPassword, 
+        isAthlete, isNutritionist, 
+        isTrainer, profileImage
+    )
 
     const handleAuth = () => {
         auth()
@@ -33,6 +40,8 @@ export default function Login(){
         toggleLogging()
         clearInputs()
     }
+
+    const insets = useSafeAreaInsets()
 
     return(
         <>
@@ -44,22 +53,21 @@ export default function Login(){
     
             :
 
-            <KeyboardAvoidingView style={{marginTop: Constants.statusBarHeight}} className="pt-4">
+            <View style={{flex: 1, marginTop: Constants.statusBarHeight, paddingBottom: insets.bottom}} className="pt-4">
                 <AuthHeader />
                 <LoginInputs />
 
-                <View className="w-full gap-2 items-center mb-7">
+                <View className="w-full gap-3 items-center mb-1">
                     <Pressable className="w-[90%] bg-[#1B48F9] py-3 rounded-3xl" onPress={handleAuth}>
                         <Text className="text-center text-white text-lg">{logging? 'Iniciar sesión': 'Registrarse'}</Text>
                     </Pressable>
-                    <Text>o</Text>
                     <View className="flex-row gap-5">
                         <AntDesign name="apple-o" size={24} color="black" className="bg-white p-5 rounded-full"/>
                         <SimpleLineIcons name="social-google" size={24} color="black" className="bg-white p-5 rounded-full"/>
                         <Feather name="facebook" size={24} color="black" className="bg-white p-5 rounded-full"/>
                     </View>
                 </View>
-                <View className="flex-row gap-2 items-end justify-center">
+                <View  className="flex-row gap-2 justify-center">
                     <Text className="text-gray-500 text-lg">
                         {logging? "¿No tienes una cuenta?" : "¿Ya tienes una cuenta?"}
                     </Text>
@@ -67,7 +75,7 @@ export default function Login(){
                         <Text className="font-bold text-lg">{logging? 'Registrarse' : 'Iniciar sesión'}</Text>
                     </Pressable>
                 </View>
-            </KeyboardAvoidingView>
+            </View>
         }
         </>
     )

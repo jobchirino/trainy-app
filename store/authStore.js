@@ -12,6 +12,7 @@ export const useAuthStore = create((set) => ({
     isAthlete: false,
     isNutritionist: false,
     isTrainer: false,
+    profileImage: '',
     seePassword: true,
     errors: {},
     dataUser: '',
@@ -32,6 +33,7 @@ export const useAuthStore = create((set) => ({
         isAthlete: false,
         isNutritionist: false,
         isTrainer: false,
+        profileImage: '',
         errors: {}
     })),
     login: async (token) => {

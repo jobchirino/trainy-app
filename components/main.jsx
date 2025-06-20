@@ -12,9 +12,10 @@ export default function Main(){
                 registerToken && isTrainer? 
                     <TrainerForm />
                     :
-                registerToken && isAthlete?
+                    registerToken && isAthlete?
                     <AthleteForm />
                     :
+                    // <TrainerForm />
                     <Login/>
             }
             <FlashMessage position="top" hideStatusBar style={{height: 60}} duration={3850}/>

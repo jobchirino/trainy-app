@@ -1,7 +1,10 @@
-import { View, ScrollView, Text, Pressable} from "react-native"
+import { View, ScrollView, Text, Pressable, Image} from "react-native"
 import { AdvancedCheckbox } from "react-native-advanced-checkbox";
 import { useAuthStore } from "../../../store/authStore";
 import Input from "../../../components/input";
+import Entypo from '@expo/vector-icons/Entypo';
+import * as ImagePicker from "expo-image-picker";
+import AntDesign from '@expo/vector-icons/AntDesign';
 
 
 export default function LoginInputs() {
@@ -14,22 +17,61 @@ export default function LoginInputs() {
         isAthlete,
         isNutritionist,
         isTrainer, 
+        profileImage,
         errors,
         updateInput,
     } = useAuthStore()
+
+    const pickImages = async () => {
+       let result = await ImagePicker.launchImageLibraryAsync({
+           mediaTypes: ['images'],
+           aspect: [4, 3],
+           quality: 1
+       })
+
+       console.log(result)
+       if(!result.canceled){
+           updateInput('profileImage', {
+                uri: result.assets[0].uri,
+                name: result.assets[0].fileName,
+                type: result.assets[0].mimeType
+           })
+           console.log(profileImage)
+       }
+    }
     return(
-        <ScrollView contentContainerStyle={{gap: 10, marginBottom: 20}}> 
+        <ScrollView style={{maxHeight: logging? 220 : 500}} contentContainerStyle={{gap: 10}}> 
             {
                 logging? '':
-                <Input 
-                    label={"Nombre"}
-                    password={false}
-                    state={name}
-                    nameState={'name'}
-                    errors={errors.name}
-                    inputMode={'text'}
-                    updateInput={updateInput}
-                />
+                <>
+                    <View className="items-center w-full">
+                        {
+                            profileImage?
+                            <View>
+                                <Image className="rounded-full" style={{width: 120, height: 120}} source={{uri: profileImage.uri}}/>
+                                <Pressable onPress={pickImages} className="absolute bottom-0 right-0 bg-slate-900 rounded-full p-1">
+                                    <AntDesign name="plus" size={24} color="white" />
+                                </Pressable>
+                            </View> : 
+                            <Pressable className="bg-[#E6E8EA] rounded-full p-5" onPress={pickImages}>
+                                <Entypo name="camera" size={70} color="#878E91" />
+                            </Pressable>
+                        }
+                        {errors.profile_image? 
+                            <Text className="w-full self-start text-center text-red-700">{ errors.profile_image }</Text>
+                            : ''
+                        }
+                    </View>
+                    <Input 
+                        label={"Nombre"}
+                        password={false}
+                        state={name}
+                        nameState={'name'}
+                        errors={errors.name}
+                        inputMode={'text'}
+                        updateInput={updateInput}
+                    />
+                </>
             }
             <Input 
                 label={"Correo electronico"}
