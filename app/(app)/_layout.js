@@ -3,11 +3,14 @@ import AntDesign from '@expo/vector-icons/AntDesign';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import FlashMessage from "react-native-flash-message";
 import { useAuthStore } from "../../store/authStore";
+import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function TabsLayout(){
+    const insets = useSafeAreaInsets()
     const { dataUser } = useAuthStore()
     return(
-        <>
+        <View style={{flex: 1, paddingTop: insets.top}}>
         <Tabs>
             <Tabs.Screen 
                 name="index"
@@ -53,6 +56,6 @@ export default function TabsLayout(){
             />
         </Tabs>
         <FlashMessage position="top" hideStatusBar style={{height: 60}} duration={3850}/>
-        </>
+        </View>
     )
 }

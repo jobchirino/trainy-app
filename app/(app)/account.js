@@ -1,10 +1,10 @@
-import { View, Text } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import DragAndDrop from "../../components/dragAndDrop";
 
 export default function Account(){
     return(
-        <View className="flex-1 justify-center items-center">
-            <Text>Pagina de cuenta</Text>
-        </View>
-
+        <GestureHandlerRootView>
+            <DragAndDrop />
+        </GestureHandlerRootView>
     )
 }

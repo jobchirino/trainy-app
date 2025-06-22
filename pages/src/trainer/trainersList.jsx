@@ -12,7 +12,7 @@ export default function TrainerList(){
     const { trainerList, loading } = useTrainerFormStore()
     // console.log(trainerList)
     return(
-        <View className="flex-1" style={{paddingTop: Constants.statusBarHeight}}>
+        <View className="flex-1">
             <View className="w-full justify-center items-center pt-4 mb-10">
                 <TextInput 
                     className="rounded-lg pl-3 bg-white w-5/6"
