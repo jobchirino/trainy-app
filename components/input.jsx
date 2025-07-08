@@ -2,7 +2,7 @@ import { View, Text, TextInput, Pressable } from "react-native";
 import { useAuthStore } from "../store/authStore";
 import AntDesign from '@expo/vector-icons/AntDesign';
 
-export default function Input({label, password, state, nameState, errors, inputMode, updateInput}){
+export default function Input({label, password, state, nameState, errors, inputMode, updateInput, aditionalStyles}){
     const {
         seePassword,
         toggleSeePassword,
@@ -11,7 +11,7 @@ export default function Input({label, password, state, nameState, errors, inputM
         <View className="w-full justify-center items-center gap-2">
             <Text className="self-start pl-5">{label}</Text>
             <TextInput
-                className="bg-white outline-none rounded-xl w-[90%] h-11 pl-6"
+                className={`bg-white outline-none rounded-xl w-[90%] h-11 pl-6 ${aditionalStyles}`}
                 placeholder={label} 
                 inputMode={inputMode}
                 secureTextEntry={password? seePassword : false}

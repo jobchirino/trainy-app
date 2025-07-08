@@ -2,15 +2,15 @@ import { Tabs } from "expo-router";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import FlashMessage from "react-native-flash-message";
-import { useAuthStore } from "../../store/authStore";
-import { View } from "react-native";
+import { KeyboardAvoidingView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useAuthStore } from "../../../store/authStore";
 
 export default function TabsLayout(){
     const insets = useSafeAreaInsets()
     const { dataUser } = useAuthStore()
     return(
-        <View style={{flex: 1, paddingTop: insets.top}}>
+        <KeyboardAvoidingView style={{flex: 1, paddingTop: insets.top}}>
         <Tabs>
             <Tabs.Screen 
                 name="index"
@@ -26,7 +26,7 @@ export default function TabsLayout(){
                     title: "Entrenadores",
                     tabBarIcon: () => <MaterialCommunityIcons name="dumbbell" size={24} color="black" />,
                     headerShown: false,
-                    href: dataUser.user.roles[0].name == "athlete"? '/trainers' : null
+                    href: dataUser?.user.roles[0].name == "athlete"? '/trainers' : null
                 }}
             />
             <Tabs.Screen 
@@ -35,7 +35,7 @@ export default function TabsLayout(){
                     title: "Atletas",
                     tabBarIcon: () => <MaterialCommunityIcons name="dumbbell" size={24} color="black" />,
                     headerShown: false,
-                    href: dataUser.user.roles[0].name == "trainer"? '/athlete' : null
+                    href: dataUser?.user.roles[0].name == "trainer"? '/athlete' : null
                 }}
             />
             <Tabs.Screen 
@@ -56,6 +56,6 @@ export default function TabsLayout(){
             />
         </Tabs>
         <FlashMessage position="top" hideStatusBar style={{height: 60}} duration={3850}/>
-        </View>
+        </KeyboardAvoidingView>
     )
 }
