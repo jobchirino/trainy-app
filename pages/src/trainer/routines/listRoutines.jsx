@@ -1,5 +1,5 @@
 import { Text, View , FlatList, Pressable } from "react-native";
-import { trainerRoutines } from "../../../store/trainerRoutinesStore";
+import { trainerRoutines } from "../../../../store/trainerRoutinesStore";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import { Link, useRouter } from "expo-router";
                                    
@@ -7,7 +7,6 @@ import { Link, useRouter } from "expo-router";
 
 export default function ListRoutines(){
     const { routines, updateInput } = trainerRoutines()
-
     return(
         <View className="flex-1">
             <FlatList

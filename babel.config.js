@@ -7,6 +7,19 @@ module.exports = function (api) {
       ],
       plugins: [
         'react-native-reanimated/plugin',
+        [
+          'module-resolver',
+          {
+            alias: {
+              '@makingExercise': './pages/src/trainer/routines/makeExercise',
+            },
+            extensions: [
+              '.js',
+              '.jsx',
+            ],
+          },
+        ],
+        'expo-router/babel',
       ]
     };
   };

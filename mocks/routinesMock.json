@@ -1,0 +1,21 @@
+{
+    "routines": [
+        {
+            "routine_name": "text",
+            "routine_description": "text",
+            "routine_exercises": [ 
+                {
+                    "exercise_name": "text",
+                    "exercise_type": "text",
+                    "exercise_mins": "number",
+                    "exercise_series": "number",
+                    "excercise_reps": "number",
+                    "excercise_weight": "number",
+                    "measurement_type": "text(Kg, Lbs, mins, seg)",
+                    "is_to_muscle_failure": "boolean"
+                }
+            ]
+        }
+    ]
+    
+}
