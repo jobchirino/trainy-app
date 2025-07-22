@@ -3,7 +3,10 @@
         {
             "routine_name": "text",
             "routine_description": "text",
-            "routine_exercises": [ 
+            "routine_exercises": [
+                {
+                    "comment": "aqui en 'routine_exercises' debería venir un id o el endpoint para hacer el fetch de los ejercicios"
+                },
                 {
                     "exercise_name": "text",
                     "exercise_type": "text",

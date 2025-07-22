@@ -16,7 +16,7 @@ export default function ExerciseList(){
         updateInput('exerciseDataFetch', exerciseData);
         router.back()
     } 
-
+    console.log(exerciseData);
     // const data =  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     return(
         <GestureHandlerRootView>
@@ -24,11 +24,42 @@ export default function ExerciseList(){
                 <Text className="text-xl mb-6 text-center">Crea un ejercicio para tu lista</Text>
                 <DraggableFlatList
                     data={exerciseData}
-                    keyExtractor={(item) => item.name}
+                    keyExtractor={(item) => item.id}
                     renderItem={({ item, drag }) => (
                         <ScaleDecorator>
-                            <Pressable onLongPress={drag} className="w-full bg-[#cdcdcd] p-2 rounded-lg mb-4">
-                                <Text className="text-center">{item.name}</Text>
+                            <Pressable onLongPress={drag} className="w-full bg-[#cdcdcd] p-2 rounded-lg mb-4 flex-row justify-between items-center">
+                                <Text className="font-bold text-lg max-w-48">{item.exercise_name}</Text>
+                                <View className="flex-row gap-2">
+                                    <View>
+                                        {
+                                            item.is_to_muscle_failure?
+                                                <Text className="text-sm">Hasta el fallo muscular</Text>
+                                                : ''
+                                        }
+                                        {
+                                            item.exercise_type === 'Por series y repeticiones'?
+                                                <>
+                                                    <Text className="text-sm">Series: {item.exercise_series}</Text>
+                                                    {
+                                                        item.exercise_reps?
+                                                        <Text className="text-sm">Reps: {item.exercise_reps}</Text> : ''
+                                                    }
+                                                </> : ''
+                                        }
+                                        {         
+                                            item.exercise_type === 'Por tiempo'?
+                                                <Text className="text-sm">{item.exercise_time} {item.time_type.slice(0, 3)}</Text>
+                                            : ''
+                                        }
+                                    </View>
+                                    <View>
+                                        {
+                                            item.exercise_weight?
+                                                <Text className="text-sm">Peso: {item.exercise_weight} {item.weight_type === 'Kilogramos'? 'Kg' : 'Lb'}</Text>
+                                            : ''
+                                        }
+                                    </View>
+                                </View>
                             </Pressable>
                         </ScaleDecorator>
                     )}
@@ -50,7 +81,7 @@ export default function ExerciseList(){
                 />
                 {
                     exerciseData.length != 0 ?
-                    <View className="w-full py-3 absolute bottom-0 flex-row gap-4 justify-around items-center">
+                    <View className="w-full flex-row gap-4 justify-around items-center">
                         <Pressable className="bg-[#EC221F] p-2.5 rounded-lg">
                             <Text className="text-center text-white">Cancelar</Text>
                         </Pressable>

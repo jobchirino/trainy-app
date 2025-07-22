@@ -3,6 +3,7 @@ import { View } from "react-native";
 import MakingRoutinesHeader from "../../../components/makingRoutinesHeader";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { trainerRoutines } from "../../../store/trainerRoutinesStore";
+import FlashMessage from "react-native-flash-message";
 
 
 
@@ -18,6 +19,7 @@ export default function DetailLayout(){
     }
 
     return(
+        <>
         <View className="flex-1" style={{paddingTop: insets.top}}>
             <MakingRoutinesHeader 
                 name={basicRoutineDetail[0].routineName} 
@@ -29,5 +31,7 @@ export default function DetailLayout(){
                 }}
             />
         </View>
+        {/* <FlashMessage position="top" hideStatusBar style={{height: 60}} duration={3850}/> */}
+        </>
     )
 }

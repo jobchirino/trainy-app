@@ -1,19 +1,21 @@
 import { Text, View , FlatList, Pressable } from "react-native";
 import { trainerRoutines } from "../../../../store/trainerRoutinesStore";
 import AntDesign from '@expo/vector-icons/AntDesign';
-import { Link, useRouter } from "expo-router";
+import { Link } from "expo-router";
+import { showMessage } from "react-native-flash-message";
                                    
 
 
 export default function ListRoutines(){
     const { routines, updateInput } = trainerRoutines()
+
     return(
         <View className="flex-1">
             <FlatList
                 data={routines}
                 contentContainerStyle={{minWidth: '100%' ,gap: 30, paddingHorizontal: 20, paddingVertical: 30}}
                 renderItem={({item}) => (
-                    <Link href={`/${item.id}`} asChild>
+                    <Link href={`../${item.id}`} asChild>
                         <Pressable>
                             {({pressed}) => 
                                 <View className="gap-5 p-2 rounded-xl" style={{backgroundColor: pressed? '#E0E0E0': 'white'}}>

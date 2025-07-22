@@ -8,6 +8,7 @@ export default function SelectModal({label, updateModal, state, modal, data, upd
         const handleCategorie = () => {
             updateModal(modalName ,false)
             updateInput(stateName, item)
+            updateInput('errors', {})
         }
         return(
             <View className="w-full py-3 border-white">
