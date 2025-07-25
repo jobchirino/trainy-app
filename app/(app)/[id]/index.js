@@ -17,6 +17,10 @@ export default function RoutineDetail(){
         })
     }
 
+    const handleScroll = (event) => {
+        const ch = event.nativeEvent
+    }
+
 
 
     return(
@@ -26,6 +30,7 @@ export default function RoutineDetail(){
                     <View className="flex-1 items-center pt-10">
                         <FlatList
                             data={exerciseDataFetch}
+                            scrollEventThrottle={400}
                             keyExtractor={(item) => item.id}
                             renderItem={({ item }) => (
                                     <View className="w-full min-h-14 bg-[#cdcdcd] p-2 rounded-lg mb-4 flex-row justify-between items-center">

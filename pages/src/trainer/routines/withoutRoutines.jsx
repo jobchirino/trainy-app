@@ -11,14 +11,26 @@ export default function AddRoutine(){
     const updateInput = trainerRoutines((state) => state.updateInput);
     const updateRoutine = trainerRoutines((state) => state.updateRoutine);
     const clearInputs = trainerRoutines((state) => state.clearInputs);
+    const updateErrors = trainerRoutines(state => state.updateErrors)
+    const errors = trainerRoutines(state => state.errors)
 
     const handleNewRoutine = () => {
+        if(routineName.trim().length === 0){
+            updateErrors('routineName', 'El nombre de la rutina no debe estar vacío')
+            return
+        }
+        if(routineDescription.trim().length === 0){
+            updateErrors('routineDescription', 'La descripción no puede estar vacía')
+            return
+        }
         updateRoutine({
             routineName: routineName,
             routineDescription: routineDescription,
             id: Date.now().toString(36) + Math.random().toString(36).substring(2),
             exercises: []
         });
+        updateInput('errors', {})
+        clearInputs()
         router.back()
     }
 
@@ -36,7 +48,7 @@ export default function AddRoutine(){
                     password={false}
                     state={routineName}
                     nameState={"routineName"}
-                    errors={null}
+                    errors={errors.routineName}
                     inputMode={"text"}
                     updateInput={updateInput}
                     aditionalStyles={"border border-gray-400"}
@@ -46,7 +58,7 @@ export default function AddRoutine(){
                     password={false}
                     state={routineDescription}
                     nameState={"routineDescription"}
-                    errors={null}
+                    errors={errors.routineDescription}
                     inputMode={"text"}
                     updateInput={updateInput}
                     aditionalStyles={"border border-gray-400"}

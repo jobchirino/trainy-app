@@ -5,16 +5,17 @@
             "routine_description": "text",
             "routine_exercises": [
                 {
-                    "comment": "aqui en 'routine_exercises' debería venir un id o el endpoint para hacer el fetch de los ejercicios"
+                    "comment": "aqui en 'routine_exercises' debería venir un id o el endpoint para hacer el request de los ejercicios"
                 },
                 {
                     "exercise_name": "text",
                     "exercise_type": "text",
-                    "exercise_mins": "number",
+                    "time_type": "min | seg",
+                    "exercise_time": "number",
                     "exercise_series": "number",
                     "excercise_reps": "number",
+                    "weight_type": "Kg | Lbs",
                     "excercise_weight": "number",
-                    "measurement_type": "text(Kg, Lbs, mins, seg)",
                     "is_to_muscle_failure": "boolean"
                 }
             ]

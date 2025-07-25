@@ -34,7 +34,6 @@ export const trainerRoutines = create((set) => ({
 
     updateInput: (name, value) => set(() => ({[name]: value})),
     clearInputs: () => set(() => ({
-        makingRoutine: false,
         routineName: '',
         routineDescription: '',
     })),
