@@ -39,6 +39,8 @@ export default function AddRoutine(){
         clearInputs();
     }
 
+    
+
     return(     
         <View className="flex-1 items-center justify-center">
             <Text className="text-center text-xl font-bold mb-3 border-gray-300">Crea una rutina</Text>

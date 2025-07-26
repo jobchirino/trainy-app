@@ -8,6 +8,12 @@ import { showMessage } from "react-native-flash-message";
 
 export default function ListRoutines(){
     const { routines, updateInput } = trainerRoutines()
+    const test = () => {
+        showMessage({
+            message: "Funciona",
+            type: "success"
+        })
+    }
 
     return(
         <View className="flex-1">
@@ -28,11 +34,12 @@ export default function ListRoutines(){
                 )} 
                 keyExtractor={(item, index) => index}
             />
-            <Link asChild href={'./home/makingRoutine'}>
+            <Link asChild href={'./home/createRoutine'}>
                 <Pressable className="absolute bottom-4 right-4 rounded-full bg-[#1B48F9] p-3">
                     <AntDesign name="plus" size={30} color="white" />
                 </Pressable>
             </Link>
+            <Pressable onPress={test}><Text>Test</Text></Pressable>
         </View>
     )
 }

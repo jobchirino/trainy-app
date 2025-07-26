@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { trainerRoutines } from "../../../../store/trainerRoutinesStore";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
+import { showMessage } from "react-native-flash-message";
 
 export default function ExerciseList(){
     const { exerciseData, updateInput } = trainerRoutines()
@@ -18,9 +19,18 @@ export default function ExerciseList(){
     } 
     console.log(exerciseData);
     // const data =  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    const test = () => {
+        showMessage({
+            message: "Funcionando",
+            type: "success"  
+        })
+    }
     return(
         <GestureHandlerRootView>
             <View className="flex-1 pt-4">
+                <Pressable className="p-2 rounded-lg bg-emerald-600 mt-4" onPress={test}>
+                    <Text>Test</Text>
+                </Pressable>
                 <Text className="text-xl mb-6 text-center">Crea un ejercicio para tu lista</Text>
                 <DraggableFlatList
                     data={exerciseData}

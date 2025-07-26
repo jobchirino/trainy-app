@@ -6,11 +6,6 @@ export const useTrainerFormStore = create((set) => ({
     gymName: '',
     certificationImg: '',
 
-    trainerList: [],
-    loading: false,
-    updateTrainers: (value) => set(() => ({trainerList: value})), 
-
-
     uploadImage: (value) => set(() => ({certificationImg: value})),
     updateInput: (name, value) => set(() => ({[name]: value})),
     clearInputs : () => set(() => ({

@@ -13,7 +13,7 @@ export default function TabsLayout(){
         <KeyboardAvoidingView style={{flex: 1, paddingTop: insets.top}}>
         <Tabs>
             <Tabs.Screen 
-                name="home/index"
+                name="home"
                 options={{
                     title: "Dashboard",
                     tabBarIcon: () => <AntDesign name="home" size={24} color="black" />,
@@ -52,24 +52,6 @@ export default function TabsLayout(){
                     title: "Notificaciones",
                     tabBarIcon: () => <MaterialCommunityIcons name="bell" size={24} color="black" />,
                     headerShown: false,
-                }}
-            />
-            <Tabs.Screen 
-                name="home/makingRoutine/index"
-                options={{
-                    title: "Notificaciones",
-                    tabBarIcon: () => <MaterialCommunityIcons name="bell" size={24} color="black" />,
-                    headerShown: false,
-                    href: null
-                }}
-            />
-            <Tabs.Screen 
-                name="makingRoutine/index"
-                options={{
-                    title: "Notificaciones",
-                    tabBarIcon: () => <MaterialCommunityIcons name="bell" size={24} color="black" />,
-                    headerShown: false,
-                    href: null
                 }}
             />
         </Tabs>

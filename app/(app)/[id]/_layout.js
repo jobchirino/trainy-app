@@ -31,7 +31,7 @@ export default function DetailLayout(){
                 }}
             />
         </View>
-        {/* <FlashMessage position="top" hideStatusBar style={{height: 60}} duration={3850}/> */}
+        <FlashMessage position="top" hideStatusBar style={{height: 60}} duration={3850}/>
         </>
     )
 }

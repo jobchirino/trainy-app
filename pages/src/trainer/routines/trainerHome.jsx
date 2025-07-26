@@ -7,10 +7,12 @@ import { trainerRoutines } from "../../../../store/trainerRoutinesStore";
 import ListRoutines from "./listRoutines";
 import AddRoutine from "./withoutRoutines";
 import { Link } from "expo-router";
+import { showMessage } from "react-native-flash-message";
 
 export default function TrainerHome(){
     const { logout, errors } = useAuthStore()
     const routines = trainerRoutines(state => state.routines);
+    
     
     return(
         <>
@@ -30,11 +32,12 @@ export default function TrainerHome(){
                     :
                         <View className="flex-1 items-center justify-center">
                             <Text className="text-lg font-bold">Aun no tienes rutinas para asignar...</Text>
-                            <Link asChild href={'./home/makingRoutine'}>
+                            <Link asChild href={'./home/createRoutine'}>
                                 <Pressable className="bg-[#1B48F9] p-2 rounded-xl">
                                     <Text className="text-white">Crea tu primera rutina</Text>
                                 </Pressable>
                             </Link>
+                           
                         </View>
                 }
             </View>

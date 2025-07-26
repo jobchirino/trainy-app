@@ -12,15 +12,11 @@ export default function RoutineDetail(){
     const basicRoutineDetail = routines.filter((routine) => routine.id === id)
     const show = () => {
         showMessage({
-            message: 'funciona',
-            type: 'success'
+            message: "funciona",
+            type: "success",
+            
         })
     }
-
-    const handleScroll = (event) => {
-        const ch = event.nativeEvent
-    }
-
 
 
     return(
@@ -81,7 +77,7 @@ export default function RoutineDetail(){
                         <View className="w-full justify-center h-2/6 items-center gap-1">
                             <Text className="text-lg font-bold">Aún no hay ejercicios en esta rutina</Text>
                             <Link asChild href={'./exerciseList'}>
-                                <Pressable onPress={show} className="bg-[#1B48F9] px-2 py-3 rounded-lg">
+                                <Pressable className="bg-[#1B48F9] px-2 py-3 rounded-lg">
                                     <Text className="text-white text-center">Crear lista de ejercicios</Text>
                                 </Pressable>
                             </Link>
@@ -92,7 +88,7 @@ export default function RoutineDetail(){
                         </View>
                     </View>       
             }
-            <FlashMessage position="top" style={{height: 60}} duration={3850}/>     
+            {/* <FlashMessage position="top" style={{height: 60}} duration={3850}/>      */}
         </>
     )
 }
