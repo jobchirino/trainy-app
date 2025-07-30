@@ -25,6 +25,15 @@ export const useAuthStore = create((set) => ({
     updateLoggin: (value) => set(() => ({logging: value})),
     updateErrors: (value) => set(() => ({errors: value})),
     updateDataUser: (value) => set(() => ({dataUser: value})),
+    updateProfileUser: (value) => set((state) => ({
+      dataUser: {
+        ...state.dataUser,
+        user:{
+          ...state.dataUser.user,
+          ...value
+        }
+      }
+    })) ,
     clearInputs : () => set(() => ({
         name: '',
         email: '',

@@ -2,7 +2,7 @@ import { View, Text, TextInput, Pressable } from "react-native";
 import { useAuthStore } from "../store/authStore";
 import AntDesign from '@expo/vector-icons/AntDesign';
 
-export default function Input({label, password, state, nameState, errors, inputMode, updateInput, aditionalStyles, readOnly}){
+export default function Input({label, password, state, nameState, errors, inputMode, updateInput, aditionalStyles, readOnly, select}){
     const {
         seePassword,
         toggleSeePassword,
@@ -18,6 +18,7 @@ export default function Input({label, password, state, nameState, errors, inputM
                 value={state}
                 onChangeText={(text) => updateInput(nameState, text)}
                 readOnly={readOnly}
+                selectTextOnFocus={select}
                 // selection={{start: 2, end: 20}}
             />
             {errors? 

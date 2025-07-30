@@ -39,18 +39,18 @@ export default function TabsLayout(){
                 }}
             />
             <Tabs.Screen 
-                name="account/index"
-                options={{
-                    title: "Cuenta",
-                    tabBarIcon: () => <MaterialCommunityIcons name="account" size={24} color="black" />,
-                    headerShown: false,
-                }}
-            />
-            <Tabs.Screen 
                 name="notification/index"
                 options={{
                     title: "Notificaciones",
                     tabBarIcon: () => <MaterialCommunityIcons name="bell" size={24} color="black" />,
+                    headerShown: false,
+                }}
+            />
+            <Tabs.Screen 
+                name="profile/index"
+                options={{
+                    title: "Perfil",
+                    tabBarIcon: () => <MaterialCommunityIcons name="account" size={24} color="black" />,
                     headerShown: false,
                 }}
             />
